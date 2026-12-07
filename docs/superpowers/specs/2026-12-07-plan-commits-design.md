@@ -25,8 +25,16 @@ Package the user's commit-planning workflow as an independently installable Agen
 
 The first release covers commit planning. PR skills, a commit execution skill, an end-to-end workflow, and bundled scripts can be considered separately.
 
+## Skill authoring
+
+- Start with `name: plan-commits` and this description: “Plan Git commits from repository changes. Use when asked to group changed files into commits, prepare Conventional Commit messages for current changes, or provide per-commit git add commands and file links.”
+- Keep the body focused on inspection, grouping, and one output template. Link to `references/examples.md` for a single-commit example and a multi-commit example.
+- Omit the experimental `allowed-tools` field for the first release. The instructions permit read-only inspection of repository status, diffs, and relevant files during planning. Present the staging commands for the user or host to run separately.
+
 ## Validation and implementation decisions
 
-Verify individual installation and discoverability in Codex and Claude Code. Check representative English and Portuguese prompts, including a request that should leave the skill inactive. Check that a plan covers staged, unstaged, and untracked changes, keeps each file whole, generates messages without co-author trailers, and provides links the host can open. Use synthetic examples since no historical split was provided.
+Keep reusable output cases in `skills/plan-commits/evals/evals.json` with synthetic inputs and observable assertions. Cover a single coherent change, multiple groups with staged, unstaged, and untracked changes, and an already-clean repository. Check complete file coverage, no duplicate file assignment, exact staging commands, one-line messages without trailers, usable file links, and no repository mutation during planning.
+
+Verify individual installation and explicit invocation in Codex and Claude Code. Separately check automatic activation with representative English and Portuguese prompts. “Split these changes into commits” and “Me passa as mensagens e o git add de cada commit” should activate the skill. “Show the last five commits” and “Escreva a descrição deste PR” should leave it inactive. Keep activation prompts separate from output cases so a valid plan does not mask an activation failure.
 
 Use the [Agent Skills specification](https://agentskills.io/specification), [authoring guidance](https://agentskills.io/skill-creation/best-practices), [description optimization guide](https://agentskills.io/skill-creation/optimizing-descriptions), and [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Leave the exact example changes, optional scope guidance, and host-specific link formatting to implementation and validation.
