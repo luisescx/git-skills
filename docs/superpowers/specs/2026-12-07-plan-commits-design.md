@@ -11,6 +11,7 @@ Package the user's commit-planning workflow as an independently installable Agen
 - Present each group in commit order with a single-line English Conventional Commit message, a copyable `git add` command scoped to that group's paths, and clickable links to the affected files. For a deleted file or another path the host cannot open, display the path so it remains visible in the plan.
 - Use a concise subject in the form `type(scope): summary`, with an optional scope and `!` when the commit introduces a breaking change. Omit the body and all footers, including `Co-authored-by:`. Preserve the generated subject if the host agent is asked to commit.
 - Keep planning read-only. If the user explicitly requests commits, the host agent handles execution. It must account for paths already staged so each commit contains only its planned group.
+- Before returning the plan, check that each in-scope file appears exactly once, each staging command matches its group, and every message is a single Conventional Commit subject. Correct mismatches before presenting the plan.
 
 ## Approaches
 
@@ -35,6 +36,8 @@ The first release covers commit planning. PR skills, a commit execution skill, a
 
 Keep reusable output cases in `skills/plan-commits/evals/evals.json` with synthetic inputs and observable assertions. Cover a single coherent change, multiple groups with staged, unstaged, and untracked changes, and an already-clean repository. Check complete file coverage, no duplicate file assignment, exact staging commands, one-line messages without trailers, usable file links, and no repository mutation during planning.
 
-Verify individual installation and explicit invocation in Codex and Claude Code. Separately check automatic activation with representative English and Portuguese prompts. “Split these changes into commits” and “Me passa as mensagens e o git add de cada commit” should activate the skill. “Show the last five commits” and “Escreva a descrição deste PR” should leave it inactive. Keep activation prompts separate from output cases so a valid plan does not mask an activation failure.
+Include a rename and a path containing spaces in the output cases. Run identical prompts and fixtures with and without the skill in each client, using the same model and settings. Record evidence against the same assertions for both runs.
+
+Verify individual installation and explicit invocation in Codex and Claude Code. Separately check automatic activation with representative English and Portuguese prompts, including close pairs such as “Suggest commits for these changes” and “Explain the Conventional Commits format.” Repeat borderline cases and reserve prompts in each class for final validation if the description is revised. Keep activation prompts separate from output cases so a valid plan does not mask an activation failure.
 
 Use the [Agent Skills specification](https://agentskills.io/specification), [authoring guidance](https://agentskills.io/skill-creation/best-practices), [description optimization guide](https://agentskills.io/skill-creation/optimizing-descriptions), and [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Leave the exact example changes, optional scope guidance, and host-specific link formatting to implementation and validation.
