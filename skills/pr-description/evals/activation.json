@@ -1,0 +1,13 @@
+{
+  "skill_name": "pr-description",
+  "prompts": [
+    {"split": "tuning", "prompt": "Write a pull request description for my current branch.", "should_trigger": true},
+    {"split": "tuning", "prompt": "Abra uma merge request desta branch para main.", "should_trigger": true},
+    {"split": "tuning", "prompt": "Review the diff in this open PR for regressions.", "should_trigger": false},
+    {"split": "tuning", "prompt": "Separe minhas alterações em commits.", "should_trigger": false},
+    {"split": "validation", "prompt": "Open a PR from this branch into develop.", "should_trigger": true},
+    {"split": "validation", "prompt": "Escreva o título e a descrição do PR para o que fiz nessa branch.", "should_trigger": true},
+    {"split": "validation", "prompt": "Suggest commit messages for the changes I have staged.", "should_trigger": false},
+    {"split": "validation", "prompt": "Faça o merge da MR que já está aberta.", "should_trigger": false}
+  ]
+}

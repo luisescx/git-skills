@@ -1,10 +1,11 @@
 # Git Skills
 
-Independently installable Agent Skills for Git workflows. `plan-commits` is designed for Codex and Claude Code, and the installer lets you select other supported agents.
+Independently installable Agent Skills for Git workflows. The skills are designed for Codex and Claude Code, and the installer lets you select other supported agents.
 
 | Skill | What it does |
 | --- | --- |
 | [`plan-commits`](skills/plan-commits/SKILL.md) | Groups changes into commits and provides one-line Conventional Commit messages, staging commands, and file links. |
+| [`pr-description`](skills/pr-description/SKILL.md) | Drafts a concise PR or MR title and body from the current branch and can open the request when asked. |
 
 ## Install
 
@@ -22,6 +23,7 @@ Use `--skill` to select a skill by name:
 
 ```sh
 npx skills add luisescx/git-skills --skill plan-commits
+npx skills add luisescx/git-skills --skill pr-description
 ```
 
 Use `-a` (short for `--agent`) to select the agent that should receive the skill. Pass multiple agent IDs separated by spaces to install to several agents at once:
@@ -55,11 +57,26 @@ npx skills add /path/to/git-skills --skill plan-commits
 
 ## Use
 
+### Plan commits
+
 - For a manual review, ask: “Use plan-commits to group my changes and give me a message, staging command, and file links for each commit.”
 - To have your agent commit, ask: “Use plan-commits to group my changes, then create the commits with the proposed messages.”
 
 Planning reads the current staged, unstaged, and untracked changes. It leaves the repository and index as they were. When running the staging commands manually, check what was already staged before committing. A per-group `git add` command leaves previously staged paths in the index.
 
+### Draft or open a PR or MR
+
+- “Use pr-description to draft a PR title and body for this branch.”
+- “Use pr-description to write the description in Portuguese and highlight the changes to search.”
+- “Use pr-description to write the description and open an MR into `main`.”
+
+Drafting uses committed changes and returns English text by default. Opening requires an explicit request and a destination branch. If the current branch needs publishing, that request also authorizes a normal push to its source remote.
+
 ## Evaluate
 
-Use the [output cases](skills/plan-commits/evals/evals.json) to reproduce small test repositories and compare responses with and without the skill. Use the separate [activation prompts](skills/plan-commits/evals/activation.json) to check discovery from natural-language requests in each client.
+Run the output cases in disposable repositories and compare responses with and without each skill. Use the activation prompts to check natural-language discovery separately.
+
+| Skill | Output | Activation |
+| --- | --- | --- |
+| `plan-commits` | [Output cases](skills/plan-commits/evals/evals.json) | [Activation prompts](skills/plan-commits/evals/activation.json) |
+| `pr-description` | [Output cases](skills/pr-description/evals/evals.json) | [Activation prompts](skills/pr-description/evals/activation.json) |

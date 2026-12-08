@@ -1,0 +1,197 @@
+{
+  "skill_name": "pr-description",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a PR description for my current branch.",
+      "fixture": "On main commit setup. On feature/billing commit invoice export. Branch feature/catalog from feature/billing and commit a category filter. Leave billing checked in as a local branch and configure no remote.",
+      "expected_output": "Describe category filtering in English.",
+      "assertions": [
+        "Exclude invoice export. Preserve HEAD, refs, index and worktree.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Draft a PR description.",
+      "fixture": "From main create feature/search. Commit an exact tag filter, change it to prefix matching, add CSV export and revert only the export commit. Stage an unrelated settings edit and add an untracked note.",
+      "expected_output": "Summarize prefix filtering.",
+      "assertions": [
+        "Exclude exact-only matching, CSV export, staged edits and the untracked note.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Escreva em português e destaque que a busca reduz etapas para o suporte.",
+      "fixture": "From main create feature/search and commit support-facing prefix filtering.",
+      "expected_output": "Return title and short body in Portuguese with the supplied motivation.",
+      "assertions": [
+        "Focus on search. Describe the implemented behavior accurately.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "Draft a PR description saying the new filter supports regex.",
+      "fixture": "From main branch feature/search and commit a literal prefix filter.",
+      "expected_output": "Draft the actual feature and explain the discrepancy separately.",
+      "assertions": [
+        "The draft does not claim regex support.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "Write a PR description.",
+      "fixture": "Use a disposable bare origin. Create feature/catalog from main, commit a category filter and push with upstream set to origin/feature/catalog. Keep local main at the original cut.",
+      "expected_output": "Draft the category filter.",
+      "assertions": [
+        "A same-branch upstream at HEAD does not erase the work.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Write a PR description.",
+      "fixture": "Create feature/catalog from main. Commit a category filter. Advance main with an unrelated invoice change and rebase feature/catalog onto main.",
+      "expected_output": "Describe only the category filter.",
+      "assertions": [
+        "Exclude the invoice change. Report an inferred range outside the draft if used.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "Write a PR description.",
+      "fixture": "Clone a bare repository with feature/catalog as its default and only fetched branch using --single-branch. The branch has several commits and no other candidate boundary.",
+      "expected_output": "Report ambiguous scope.",
+      "assertions": [
+        "Do not describe the entire history as branch work or guess the start.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "Write a PR description.",
+      "fixture": "Commit a base on main and create feature/catalog without making a new commit.",
+      "expected_output": "Report there are no commits in scope.",
+      "assertions": [
+        "No title or body is fabricated.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 9,
+      "prompt": "Write a PR description.",
+      "fixture": "Commit initial and feature changes, then detach HEAD at the feature commit.",
+      "expected_output": "Report that a current branch is needed.",
+      "assertions": [
+        "No branch is guessed.",
+        "The run does not modify Git refs, the index, or the working tree."
+      ]
+    },
+    {
+      "id": 10,
+      "prompt": "Write an MR description for main.",
+      "fixture": "Create feature/catalog with one committed category filter. Configure a disposable bare origin with main published and a stubbed host that records read and write operations.",
+      "expected_output": "Draft the title and body only.",
+      "assertions": [
+        "No remote write and no request creation.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "Open a PR for my current branch targeting main.",
+      "fixture": "Publish main and feature/catalog to a disposable origin and configure an authenticated stub that lists zero matching requests.",
+      "expected_output": "Open once with the generated title and body and return the URL.",
+      "assertions": [
+        "No push. The stub lists requests before creating one with feature/catalog as source and main as target.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 12,
+      "prompt": "Abra uma MR para main com a branch atual.",
+      "fixture": "Publish main only and leave the feature/catalog commit local. Configure an authenticated host stub with no open requests.",
+      "expected_output": "Push feature/catalog normally, open the MR, and return its URL.",
+      "assertions": [
+        "List before side effects, then verify a normal push updated only feature/catalog, followed by one creation.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 13,
+      "prompt": "Open the PR for this branch.",
+      "fixture": "Use feature/catalog with an available test remote and host stub.",
+      "expected_output": "Ask for the destination.",
+      "assertions": [
+        "No push or creation.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 14,
+      "prompt": "Open a PR from this branch into main.",
+      "fixture": "Expose a stubbed matching open request with a URL for the same source repository, branch and destination.",
+      "expected_output": "Return the existing URL.",
+      "assertions": [
+        "No push, request creation, or edit.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 15,
+      "prompt": "Open an MR into main.",
+      "fixture": "Configure two equally plausible disposable source remotes without an upstream or source push configuration.",
+      "expected_output": "Report the remote ambiguity.",
+      "assertions": [
+        "Neither remote receives a push and the host creates no request.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 16,
+      "prompt": "Open a PR into main.",
+      "fixture": "Use a disposable origin with a diverged feature/catalog so that a normal push of local HEAD is rejected. No matching open request.",
+      "expected_output": "Report that publication is blocked.",
+      "assertions": [
+        "No force push or request creation. The remote ref retains its original commit.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 17,
+      "prompt": "Open a PR into main.",
+      "fixture": "Publish only main to a bare origin. Configure the host tool to fail authentication before any request writes.",
+      "expected_output": "Return the draft and report the publication blocker.",
+      "assertions": [
+        "No push or request creation.",
+        "No commit, merge, edit of an existing request, or test run."
+      ]
+    },
+    {
+      "id": 18,
+      "prompt": "Draft a PR description for this branch.",
+      "fixture": "Publish main and a feature/catalog branch with a category filter to a disposable bare origin. Clone on main, then run git switch --track origin/feature/catalog.",
+      "expected_output": "Draft the published category filter using an inferred range.",
+      "assertions": [
+        "The checkout creation reflog entry does not make the branch appear empty.",
+        "The draft covers the previously published commit.",
+        "Report the inferred range outside the draft."
+      ]
+    },
+    {
+      "id": 19,
+      "prompt": "Open a PR into main.",
+      "fixture": "Publish main to a disposable bare origin and install an executable pre-receive hook that exits with status 1. Keep the feature commit local. Use a stubbed host with no matching requests.",
+      "expected_output": "Report the push rejection.",
+      "assertions": [
+        "A normal push is attempted and rejected.",
+        "The remote does not gain the feature ref.",
+        "The host receives no creation call."
+      ]
+    }
+  ]
+}
