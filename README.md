@@ -8,10 +8,10 @@ Independently installable Agent Skills for Git workflows in Codex and Claude Cod
 
 ## Install
 
-From the project where you want to use the skill, run the following command with the repository owner's GitHub username in place of `OWNER`.
+Run this command from the project where you want to use the skill.
 
 ```sh
-npx skills add OWNER/git-skills --skill plan-commits -a codex claude-code
+npx skills add luisescx/git-skills --skill plan-commits -a codex claude-code
 ```
 
 For a local checkout, use its absolute path as the source. To check discovery from the root of this checkout, run:
