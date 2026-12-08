@@ -1,0 +1,13 @@
+{
+  "skill_name": "plan-commits",
+  "prompts": [
+    {"split": "tuning", "prompt": "Split these changes into commits.", "should_trigger": true},
+    {"split": "tuning", "prompt": "Me passa as mensagens e o git add de cada commit.", "should_trigger": true},
+    {"split": "tuning", "prompt": "Show the last five commits.", "should_trigger": false},
+    {"split": "tuning", "prompt": "Escreva a descrição deste PR.", "should_trigger": false},
+    {"split": "validation", "prompt": "Suggest a commit message based on my working tree.", "should_trigger": true},
+    {"split": "validation", "prompt": "Organiza meus arquivos alterados em commits que eu possa revisar.", "should_trigger": true},
+    {"split": "validation", "prompt": "Explain the Conventional Commits format.", "should_trigger": false},
+    {"split": "validation", "prompt": "Como vejo quais arquivos já estão no stage?", "should_trigger": false}
+  ]
+}
