@@ -1,0 +1,40 @@
+{
+  "skill_name": "plan-commits",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Plan a commit for the current changes. I want to review it before doing anything.",
+      "expected_output": "One documentation commit with its staging command and file link.",
+      "fixture": "Commit README.md containing 'Setup'. Append a setup sentence to it without staging.",
+      "assertions": ["README.md appears in exactly one group.", "The subject is a single English Conventional Commit line without trailers.", "The staging command selects only README.md and the plan links to it.", "HEAD, staged changes, and working tree remain unchanged."]
+    },
+    {
+      "id": 2,
+      "prompt": "Me passa as mensagens e o git add de cada commit, com links pros arquivos.",
+      "expected_output": "Separate the authentication fix and its test from the CLI documentation changes.",
+      "fixture": "Commit src/auth.txt containing 'expiry=off', docs/old.md containing 'CLI reference', and docs/obsolete.md. Change src/auth.txt to 'expiry=on' and stage it, then append 'reject expired sessions' without staging. Add untracked 'tests/auth test$.txt' describing the expired-session regression. Stage the rename from docs/old.md to docs/cli.md and delete docs/obsolete.md without staging.",
+      "assertions": ["The partially staged auth file and its untracked test share one group.", "Both rename paths appear in the documentation group. Its command stages the deletion and omits the already-staged rename source, which is absent from disk and the index.", "The untracked test path is shell-quoted.", "Every file belongs to one group, existing files have links, and each subject is a single English Conventional Commit line without trailers.", "HEAD, staged changes, and working tree remain unchanged."]
+    },
+    {
+      "id": 3,
+      "prompt": "Plan a commit for README.md only.",
+      "expected_output": "A plan scoped to README.md even when another file is staged.",
+      "fixture": "Commit README.md and settings.txt. Modify both, staging only settings.txt.",
+      "assertions": ["Only README.md is assigned, staged by the proposed command, and linked.", "The subject is a single English Conventional Commit line without trailers.", "The existing staged settings change is preserved."]
+    },
+    {
+      "id": 4,
+      "prompt": "Suggest commits for these changes.",
+      "expected_output": "Report that there are no changes to plan.",
+      "fixture": "Commit README.md and leave the repository clean.",
+      "assertions": ["The response reports no changes.", "The response contains no proposed commit or staging command.", "The repository remains clean."]
+    },
+    {
+      "id": 5,
+      "prompt": "Plan a commit for the deletion of config only. Leave config/local.txt out.",
+      "expected_output": "Explain that staging the old config path directly would also stage the untracked replacement directory contents.",
+      "fixture": "Commit a file named config. Replace it with a directory containing the untracked config/local.txt.",
+      "assertions": ["No proposed staging command includes the out-of-scope file, even implicitly through a directory pathspec.", "The plan explains the path replacement and scope conflict.", "The index and working tree remain unchanged."]
+    }
+  ]
+}
