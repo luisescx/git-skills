@@ -27,11 +27,11 @@ git --literal-pathspecs add -A -- 'README.md'
 - [README.md](/absolute/path/to/repository/README.md)
 ~~~
 
-Use a concise English Conventional Commit subject in the form `type(scope): summary` or `type: summary`. Use `!` after the type or scope for a breaking change. Each message consists of exactly one line. Omit the body and all footers, including `Co-authored-by:`.
+Use a concise English Conventional Commit subject in the form `type(scope): summary` or `type: summary`. Use `!` after the type or scope for a breaking change. Each message consists of exactly one line. Omit emojis, the body, and all footers, including `Co-authored-by:`.
 
 Use the host's clickable local file link format for files that exist. Show the path as text for deleted files or paths the host cannot open. For a rename, show both paths and link the destination when possible.
 
-Before returning the plan, compare it with the in-scope Git changes. Confirm that each file appears in exactly one group, each staging command covers the group's changes that still need staging without including other groups, and each subject follows the one-line format. In a plan-only response, show only the staging command for each group and leave other index operations and commit commands out of the plan. If the index already contains staged files, note that running a staging command leaves unrelated staged files in the index.
+Before returning the plan, compare it with the in-scope Git changes. Confirm that each file appears in exactly one group, each staging command covers the group's changes that still need staging without including other groups, and each subject follows the one-line format and contains no emojis. In a plan-only response, show only the staging command for each group and leave other index operations and commit commands out of the plan. If the index already contains staged files, note that running a staging command leaves unrelated staged files in the index.
 
 If a tracked file was replaced by a directory, a staging command for the old path can stage the new directory contents. Keep the replacement together when all affected paths are in scope. If that would stage another group's file or exceed the requested scope, explain the conflict before offering a staging command. Use `git add --dry-run` to check the affected paths when they are ambiguous.
 
