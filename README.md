@@ -1,6 +1,6 @@
 # Git Skills
 
-Independently installable Agent Skills for Git workflows in Codex and Claude Code.
+Independently installable Agent Skills for Git workflows. `plan-commits` is designed for Codex and Claude Code, and the installer lets you select other supported agents.
 
 | Skill | What it does |
 | --- | --- |
@@ -8,19 +8,50 @@ Independently installable Agent Skills for Git workflows in Codex and Claude Cod
 
 ## Install
 
-Run this command from the project where you want to use the skill.
+From the project where you want to use Git Skills, run:
 
 ```sh
+npx skills add luisescx/git-skills
+```
+
+In an interactive terminal, the installer guides you through any choices it needs. Installation is project-scoped by default. Open a fresh agent session after installation.
+
+### Choose a skill or agent
+
+Use `--skill` to select a skill by name:
+
+```sh
+npx skills add luisescx/git-skills --skill plan-commits
+```
+
+Use `-a` (short for `--agent`) to select the agent that should receive the skill. Pass multiple agent IDs separated by spaces to install to several agents at once:
+
+```sh
+# Codex only
+npx skills add luisescx/git-skills --skill plan-commits -a codex
+
+# Codex and Claude Code
 npx skills add luisescx/git-skills --skill plan-commits -a codex claude-code
 ```
 
-For a local checkout, use its absolute path as the source. To check discovery from the root of this checkout, run:
+See the [supported agent IDs](https://github.com/vercel-labs/skills/blob/main/docs/agents.md#supported-agents) for other targets.
+
+### List skills or install across projects
+
+Use `--list` to see what the repository provides before installing. Add `-g` (short for `--global`) to install for your user account across projects.
 
 ```sh
-npx skills add . --list
+npx skills add luisescx/git-skills --list
+npx skills add luisescx/git-skills --skill plan-commits -a codex -g
 ```
 
-Open a fresh session in your agent after installation.
+### Install from a local checkout
+
+From the project where you want to use the skill, pass the absolute path to your checkout of `git-skills`:
+
+```sh
+npx skills add /path/to/git-skills --skill plan-commits
+```
 
 ## Use
 
